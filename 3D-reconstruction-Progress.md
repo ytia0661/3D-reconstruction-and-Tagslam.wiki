@@ -1,4 +1,3 @@
-# 3D reconstruction
 In this project, one of the key objectives is to collect a dataset required for underwater stereo matching. This dataset needs to include depth data that matches the stereo vision images. Additionally, since directly measuring the dimensions of the structure and the distance between the camera and the structure is challenging and prone to errors, we consider using 3D modeling software to create a model of the entire structure. Creating the model not only provides relatively accurate depth data but also allows the model itself to be used for subsequent processing.
 
 The 3D reconstruction software used in this project is Metashape, a commercial-grade modeling software capable of handling absolute distance measurements. Metashape could be downloaded from the link below.
@@ -29,12 +28,3 @@ Finally, based on the dense point cloud or depth map, Metashape can construct a 
 ![Final Model of Structure](https://github.com/ytia0661/object/blob/main/fig4.png)
 
 For future work, the current model still has accuracy gaps compared to commercial-grade models, with several areas showing incomplete data. The current model was created using over 80 photos, and in the future, the number of photos will be increased to approximately 200–250. Additionally, all 80 photos were taken from the exterior of the structure. In the future, photos taken from the interior of the structure will be added to improve the accuracy of internal modeling.
-
-
-
-
-# April Tag for ROS
-April tag would be used for determine the location and 
-
-
-
