@@ -51,3 +51,8 @@ In the apriltag_detection package, the positional relationship between the camer
 
 ![rviz 3D view](https://github.com/ytia0661/object/blob/main/fig8.png)
 
+### Single Image Detection
+Since the AprilTag detection program needs to operate and perform detection on images captured by the stereo camera, the program must run on non-real-time images. In the apriltag_ros package, there are integrated launch files for the single_image client and server. After independently developing a script to listen to topic data and store it, the program has successfully achieved reading a single image, performing detection, and storing the six degrees of freedom data in a CSV file.
+![CSV 6 degree data](https://github.com/ytia0661/object/blob/main/fig9.png)
+
+For the future work, since the errors in AprilTag within ROS stem from multiple sources—not only the inherent errors of the camera but also those introduced by the algorithm—a method will be proposed to evaluate the magnitude of these errors. Next, the position and orientation information of each AprilTag relative to the camera will be output in data form and compared with data from Metashape as well as actual measurement data.
