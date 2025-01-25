@@ -37,6 +37,7 @@ Finally, a total of 30 tags were placed on the structure. By approximating the s
 The camera shooting strategy for this structure was also optimized. We abandoned the idea of controlling the camera to move in a circular path around the structure because this old method often led to two unfavorable situations during turns:
 
 1."Apriltag Swap Warning": This often occurred when the relative angle between the Apriltag and the camera was around 45 degrees. The algorithm would consider the Apriltag at risk of flipping, causing it to fail to fit properly. Due to detection issues, old tags and new tags might not appear in the same frame, preventing the new tags from obtaining a pose.
+
 2.The updated approach treated the structure's top as face A, and the front, back, left, and right sides as faces B, C, D, and E, respectively. The camera followed an A-B-A-C-A-D-A-E shooting sequence. During repeated observations, we noticed that tags on face A were detected best due to lighting conditions. Therefore, we used tags on face A as a reference as much as possible. To further improve detection, we reduced the camera's movement speed when transitioning from face A to other faces, ensuring smoother movement.
 
 ## Tagslam
@@ -61,13 +62,13 @@ Distortion model:"radtan" or "plumb_bob" for the standard radial/tangential mode
 2. Tagslam.yaml
 This file contains the tag position information. To convert relative pose information into absolute pose information, the Tagslam algorithm requires:
 
-1)The size of all tags.
-2)The pose information of at least one tag, typically the first tag detected during the process.
+* 1)The size of all tags.
+* 2)The pose information of at least one tag, typically the first tag detected during the process.
 
 Additional key parameters include:
 
-1)minimum view angle: This variable excludes tags with very small relative angles to the camera.
-2)max_num_incremental_opt: Controls the number of incremental optimizations allowed before performing a full graph optimization.
+* 1)minimum view angle: This variable excludes tags with very small relative angles to the camera.
+* 2)max_num_incremental_opt: Controls the number of incremental optimizations allowed before performing a full graph optimization.
 
 ### Incremental and Full Graph Optimization
 Incremental Optimization: Efficiently adjusts only the affected parts of the graph when new data is added, without re-optimizing the entire graph.
