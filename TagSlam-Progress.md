@@ -60,10 +60,12 @@ Distortion model:"radtan" or "plumb_bob" for the standard radial/tangential mode
 
 2. Tagslam.yaml
 This file contains the tag position information. To convert relative pose information into absolute pose information, the Tagslam algorithm requires:
+
 1)The size of all tags.
 2)The pose information of at least one tag, typically the first tag detected during the process.
 
 Additional key parameters include:
+
 1)minimum view angle: This variable excludes tags with very small relative angles to the camera.
 2)max_num_incremental_opt: Controls the number of incremental optimizations allowed before performing a full graph optimization.
 
